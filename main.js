@@ -1,5 +1,5 @@
 
-import { initGameState, mineView } from "./utils/index.js"
+import { initGameState, initView } from "./utils/index.js"
 
 const INIT_GAME_STATE = {
 	cols: 10,
@@ -9,7 +9,7 @@ const INIT_GAME_STATE = {
 
 function main() {
 	const state = initGameState(INIT_GAME_STATE);
-	mineView(state);
+	initView(state);
 }
 
 main();

@@ -1,10 +1,12 @@
+import { MINE_VALUE } from "./Constants.js"
+
 export function initGameState({ cols, rows, minesCount }) {
 	const state = {
 		minesCount,
 		minesLeft: minesCount,
 		isGameOver: false,
 		fieldsLeft: cols * rows,
-		fields: Array.from({ length: rows }, () => Array.from({ length: cols }).fill(0)),
+		fields: Array.from({ length: rows }, () => Array.from({ length: cols }).fill(MINE_VALUE.EMPTY)),
 		timerStart: undefined,
 		timerInterval: undefined,
 	};
@@ -32,7 +34,7 @@ function updateMineNeighbors(state, row, col) {
 	for (const cell of surroundingCells) {
 		const [cellRow, cellCol] = cell
 		if (cellRow >= 0 && cellRow < rows && cellCol >= 0 && cellCol < cols) {
-			if (state.fields[cellRow][cellCol] !== -1) {
+			if (state.fields[cellRow][cellCol] !== MINE_VALUE.MINE) {
 				state.fields[cellRow][cellCol] += 1
 			}
 		}
@@ -53,9 +55,9 @@ function insertMines(state, minesCount) {
 		const row = Math.floor(index / cols)
 		const col = index % cols
 
-		state.fields[row][col] = -1
+		state.fields[row][col] = MINE_VALUE.MINE
 		updateMineNeighbors(state, row, col)
 	}
 
-	console.log(indices)
+	state.fieldsLeft -= minesCount;
 }
